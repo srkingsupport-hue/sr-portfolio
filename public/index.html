@@ -22,9 +22,9 @@
   <!-- Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/styles.css?v=62" />
+  <link rel="stylesheet" href="/styles.css?v=70" />
 
   <!-- Verified Factual Structured Data -->
   <script type="application/ld+json">
@@ -51,25 +51,11 @@
   </script>
 </head>
 <body>
-  <!-- Global Persistent Real-Time 3D World Canvas -->
+  <!-- Subtle Persistent 3D World Backdrop -->
   <div id="world-stage" class="world-stage" aria-hidden="true">
     <canvas id="world-canvas"></canvas>
     <div id="world-fallback" class="world-fallback" hidden></div>
-    <!-- 3D-Projected Interactive Hotspots (Desktop/Tablet Hero) -->
-    <div id="hero-hotspots" class="hero-hotspots" hidden>
-      <button type="button" class="hotspot-pin" data-hotspot="payment" data-nav="/projects/fampay-gateway">
-        <span class="hotspot-dot"></span>
-        <span class="hotspot-label">Payment Infrastructure</span>
-      </button>
-      <button type="button" class="hotspot-pin" data-hotspot="voice" data-nav="/projects/sr-king-agent">
-        <span class="hotspot-dot"></span>
-        <span class="hotspot-label">Voice Systems</span>
-      </button>
-      <button type="button" class="hotspot-pin" data-hotspot="automation" data-nav="/projects/automation-systems">
-        <span class="hotspot-dot"></span>
-        <span class="hotspot-label">Automation &amp; Utilities</span>
-      </button>
-    </div>
+    <div id="hero-hotspots" class="hero-hotspots" hidden></div>
   </div>
 
   <!-- Minimal Architectural Navigation -->
@@ -99,7 +85,7 @@
     </div>
   </header>
 
-  <!-- Mobile Portrait / Landscape Navigation Drawer -->
+  <!-- Mobile Navigation Drawer -->
   <div id="mobile-drawer" class="mobile-drawer" hidden aria-hidden="true">
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <a href="/" data-nav="/">Home</a>
@@ -109,41 +95,63 @@
       <a href="/contact" data-nav="/contact">Contact</a>
       <div class="mobile-nav-divider"></div>
       <a href="https://pay.srkings.in/" target="_blank" rel="noopener noreferrer" class="mobile-ext">FamPay Gateway ↗</a>
-      <a href="https://t.me/SRKING5306" target="_blank" rel="noopener noreferrer" class="mobile-ext">Telegram @SRKING5306 ↗</a>
-      <a href="mailto:support@srkings.in" class="mobile-ext">support@srkings.in</a>
+      <a href="https://t.me/SRKING5306" data-connect="Telegram" target="_blank" rel="noopener noreferrer" class="mobile-ext">Telegram Direct ↗</a>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=support@srkings.in" data-connect="SR King Support (Gmail)" target="_blank" rel="noopener noreferrer" class="mobile-ext">Direct Support Email ↗</a>
     </nav>
   </div>
 
   <!-- Main Dynamic Experience Container -->
   <main id="main-content" class="main-content" tabindex="-1"></main>
 
-  <!-- Clean Architectural Colophon -->
+  <!-- Cinematic Brand Outro & Clean Architectural Footer -->
   <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <img src="/assets/srking-brand.png" alt="SR KING" class="footer-mark" width="34" height="34" />
-        <div>
-          <div class="footer-title">SR KING</div>
-          <div class="footer-sub">Independent Builder · India · Smart Work Over Hard Work</div>
-        </div>
+    <div class="outro-band">
+      <div class="outro-kicker">LEARN · BUILD · SHIP</div>
+      <h2 class="outro-headline">Want to learn &amp; build something new with us?</h2>
+      <p class="outro-sub">Join our community on Instagram, YouTube &amp; Telegram for real builds, developer tools, and daily practical engineering.</p>
+      <div class="outro-cta-row">
+        <a href="https://www.instagram.com/srking5306/" data-connect="Instagram" target="_blank" rel="noopener noreferrer" class="brand-btn brand-btn-ig">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span>Join on Instagram</span>
+        </a>
+        <a href="https://www.youtube.com/@SRKING5306" data-connect="YouTube" target="_blank" rel="noopener noreferrer" class="brand-btn brand-btn-yt">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <span>Subscribe on YouTube</span>
+        </a>
+        <a href="https://t.me/SRK_ERA" data-connect="Telegram Channel" target="_blank" rel="noopener noreferrer" class="brand-btn brand-btn-tg">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.2c.3-.9-.6-1.7-1.5-1.3L2.6 10.1c-1 .4-.9 1.8.1 2.1l4.6 1.5 1.8 5.5c.3.9 1.5 1.1 2.1.4l2.7-2.8 4.8 3.5c.8.6 1.9.1 2.1-.8l3.1-15.3zM8.6 13.4l8.8-5.5-6.9 6.8-.4 2.9-1.5-4.2z"/></svg>
+          <span>Join Telegram</span>
+        </a>
       </div>
-      <div class="footer-links">
-        <a href="/" data-nav="/">Home</a>
-        <a href="/projects" data-nav="/projects">Projects</a>
-        <a href="/about" data-nav="/about">About</a>
-        <a href="/services" data-nav="/services">Services</a>
-        <a href="/contact" data-nav="/contact">Contact</a>
-        <a href="mailto:support@srkings.in">support@srkings.in</a>
+    </div>
+
+    <div class="footer-inner footer-brand-centered">
+      <div class="footer-brand-hero">
+        <img src="/assets/srking-brand.png" alt="SR KING" class="footer-mark-lg" width="54" height="54" />
+        <div>
+          <div class="footer-title-lg">SR KING</div>
+          <div class="footer-sub-lg">Independent Builder · India <span class="footer-sep">—</span> <strong>Smart Work Over Hard Work</strong></div>
+        </div>
       </div>
     </div>
   </footer>
 
+  <!-- Branded Support / Redirect Loading Overlay -->
+  <div id="connect-overlay" class="connect-overlay" hidden aria-live="polite">
+    <div class="connect-card">
+      <div class="connect-spinner"></div>
+      <div class="connect-kicker">SR KING SUPPORT HANDOFF</div>
+      <div id="connect-msg" class="connect-msg">Connecting you to SR King Support…</div>
+      <div class="connect-bar"><span class="connect-bar-fill"></span></div>
+    </div>
+  </div>
+
   <!-- Local Bundled GSAP + ScrollTrigger (Zero CDN failure risk) -->
-  <script src="/vendor/gsap.min.js?v=62"></script>
-  <script src="/vendor/ScrollTrigger.min.js?v=62"></script>
+  <script src="/vendor/gsap.min.js?v=70"></script>
+  <script src="/vendor/ScrollTrigger.min.js?v=70"></script>
   <!-- Centralized Verified Project Data -->
-  <script src="/data/projects.js?v=62"></script>
+  <script src="/data/projects.js?v=70"></script>
   <!-- Modular Real-Time 3D & Interactive Application Entry -->
-  <script type="module" src="/js/app.js?v=62"></script>
+  <script type="module" src="/js/app.js?v=70"></script>
 </body>
 </html>

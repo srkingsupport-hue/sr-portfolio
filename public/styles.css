@@ -1298,3 +1298,523 @@ body.app-ready .site-footer { opacity: 1; }
 }
 
 body.drawer-open { overflow: hidden; }
+
+/* ============================================================================
+ * V11 RAZOR-SHARP ARCHITECTURAL OVERHAUL (ZERO AI-SLOP, 0px-2px CORNERS)
+ * ============================================================================ */
+:root {
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+}
+
+/* Strip puffy AI-rounded corners everywhere */
+.btn-brass, .btn-outline, .btn-dark, .chip-link,
+.fampay-real-card, .agent-wheel-stage, .vault-panel, .network-panel,
+.info-tile, .service-card, .contact-card, .ig-creator-card,
+.about-emblem-card, .project-row, .android-tab, .phone-frame,
+.stat-callout, .header-flagship-link, .brand-mark, .product-icon {
+  border-radius: 2px !important;
+}
+
+/* Section Title Scroll Highlight Sweep */
+.chapter-title, .panel-title {
+  position: relative;
+  display: inline-block;
+}
+.chapter-title::after, .panel-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brass), var(--brass-bright));
+  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.chapter-title.is-highlighted::after, .panel-title.is-highlighted::after {
+  width: 68px;
+}
+
+/* Hero Animated Vertical Scroll-Down Bar (Replaces old dot-line flourish) */
+.hero-scroll-bar {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.scroll-track {
+  width: 2px;
+  height: 54px;
+  background: rgba(200, 162, 82, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-pulse {
+  position: absolute;
+  top: -18px;
+  left: 0;
+  width: 2px;
+  height: 22px;
+  background: linear-gradient(180deg, transparent, var(--brass-bright), var(--brass));
+  animation: srScrollDrop 1.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes srScrollDrop {
+  0% { top: -22px; opacity: 0; }
+  25% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 56px; opacity: 0; }
+}
+.scroll-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  color: var(--brass-bright);
+  text-transform: uppercase;
+}
+
+/* Razor-Sharp FamPay Real Product Ledger */
+.fampay-real-card {
+  background: var(--obsidian-card);
+  border: 1px solid rgba(200, 162, 82, 0.32);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.fampay-real-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--obsidian-border);
+}
+.fampay-real-logo {
+  border: 1px solid var(--obsidian-border);
+  object-fit: cover;
+}
+.fampay-real-title {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--ink-light);
+}
+.spec-ledger {
+  display: flex;
+  flex-direction: column;
+}
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(242, 239, 233, 0.08);
+  flex-wrap: wrap;
+}
+.spec-row:last-child { border-bottom: none; }
+.spec-k {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--brass-bright);
+}
+.spec-v {
+  font-size: 0.92rem;
+  color: var(--ink-light);
+  font-weight: 500;
+}
+.fampay-real-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+/* Vertical 3-Slot Rolling Stepper for SR KING Agent (Prev 50% | Center 100% | Next 50%) */
+.agent-wheel-stage {
+  background: var(--alabaster-card);
+  border: 1px solid var(--alabaster-border);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.agent-wheel-stage.dark-wheel {
+  background: var(--obsidian-card);
+  border-color: var(--obsidian-border);
+}
+.wheel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(20, 20, 22, 0.12);
+}
+.dark-wheel .wheel-head {
+  border-bottom-color: var(--obsidian-border);
+}
+.wheel-controls {
+  display: flex;
+  gap: 6px;
+}
+.wheel-nav-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(20, 20, 22, 0.2);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  transition: background 0.2s, border-color 0.2s;
+}
+.wheel-nav-btn:hover {
+  border-color: var(--brass);
+  background: rgba(200, 162, 82, 0.12);
+}
+.dark-wheel .wheel-nav-btn {
+  border-color: var(--obsidian-border);
+  color: var(--ink-light);
+}
+.wheel-viewport {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px 0;
+}
+.wheel-slot {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 18px;
+  border: 1px solid rgba(20, 20, 22, 0.1);
+  border-left: 3px solid transparent;
+  background: rgba(20, 20, 22, 0.03);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s, background 0.35s;
+}
+.dark-wheel .wheel-slot {
+  border-color: rgba(242, 239, 233, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ink-light);
+}
+.wheel-slot.is-prev {
+  opacity: 0.46;
+  transform: translateY(-4px) scale(0.97);
+}
+.wheel-slot.is-next {
+  opacity: 0.46;
+  transform: translateY(4px) scale(0.97);
+}
+.wheel-slot.is-current {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  border-color: rgba(200, 162, 82, 0.55);
+  border-left: 4px solid var(--brass);
+  background: #FFFFFF;
+  box-shadow: 0 12px 28px rgba(10, 10, 12, 0.08);
+  animation: wheelSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dark-wheel .wheel-slot.is-current {
+  background: #171921;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+@keyframes wheelSlideIn {
+  from { opacity: 0.55; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.wheel-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brass);
+  padding-top: 2px;
+}
+.wheel-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wheel-text strong {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+.wheel-text span {
+  font-size: 0.88rem;
+  opacity: 0.78;
+}
+
+/* Sharp Temp Mail Live-Style Preview */
+.tm-live-preview {
+  margin: 18px 0 20px;
+  background: #0A0B0E;
+  border: 1px solid rgba(200, 162, 82, 0.32);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tm-prev-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--obsidian-border);
+}
+.tm-live-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--emerald);
+  border: 1px solid rgba(31, 163, 116, 0.45);
+  padding: 2px 7px;
+}
+.tm-prev-addr {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.tm-prev-addr strong {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--brass-bright);
+}
+.tm-prev-otp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #12141B;
+  border: 1px solid var(--obsidian-border);
+  padding: 12px 14px;
+}
+.tm-otp-val {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-light);
+}
+.tm-copy-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  background: var(--brass);
+  color: #0A0A0C;
+  padding: 7px 14px;
+}
+
+/* Contact Cards with Exact Brand Icons */
+.contact-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.contact-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(20, 20, 22, 0.12);
+  background: #FFFFFF;
+}
+
+/* Animated Brand-Colored Social Buttons (Instagram / YouTube / Telegram) */
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  color: #FFFFFF;
+  border-radius: 2px !important;
+  background-size: 220% 220%;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s;
+}
+.brand-btn:hover {
+  transform: translateY(-2px);
+}
+.brand-btn-ig {
+  background-image: linear-gradient(120deg, #F58529, #DD2A7B, #8134AF, #DD2A7B);
+  animation: brandFlow 5s ease infinite;
+  box-shadow: 0 8px 24px rgba(221, 42, 123, 0.28);
+}
+.brand-btn-yt {
+  background-image: linear-gradient(120deg, #FF0000, #CC0000, #FF2A2A, #B30000);
+  animation: brandFlow 5s ease infinite;
+  box-shadow: 0 8px 24px rgba(255, 0, 0, 0.25);
+}
+.brand-btn-tg {
+  background-image: linear-gradient(120deg, #2AABEE, #229ED9, #38BDF8, #1C8AC0);
+  animation: brandFlow 5s ease infinite;
+  box-shadow: 0 8px 24px rgba(42, 171, 238, 0.26);
+}
+@keyframes brandFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Cinematic Outro Band & Upgraded SR KING Footer */
+.outro-band {
+  max-width: 960px;
+  margin: 0 auto 38px;
+  padding: 46px 24px;
+  text-align: center;
+  border: 1px solid rgba(200, 162, 82, 0.34);
+  background: linear-gradient(180deg, #121318 0%, #0A0A0C 100%);
+}
+.outro-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--brass-bright);
+  margin-bottom: 10px;
+}
+.outro-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink-light);
+  margin: 0 0 12px;
+}
+.outro-sub {
+  max-width: 580px;
+  margin: 0 auto 24px;
+  color: var(--ink-light-muted);
+  font-size: 0.96rem;
+}
+.outro-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.footer-brand-centered {
+  justify-content: center !important;
+  padding-top: 12px;
+}
+.footer-brand-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.footer-mark-lg {
+  border: 1px solid rgba(200, 162, 82, 0.55);
+  padding: 3px;
+  background: #121318;
+}
+.footer-title-lg {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+  color: var(--brass-bright);
+  line-height: 1;
+}
+.footer-sub-lg {
+  margin-top: 4px;
+  font-size: 0.86rem;
+  color: var(--ink-light-muted);
+}
+.footer-sub-lg strong {
+  color: var(--ink-light);
+}
+.footer-sep { color: var(--brass); margin: 0 4px; }
+
+/* About Page Metrics */
+.about-brand-heading {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  margin: 8px 0 4px;
+}
+.about-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(20, 20, 22, 0.12);
+}
+.about-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.about-metric strong {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--ink-dark);
+}
+.about-metric span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+/* Support / Social Redirect Loading Overlay */
+.connect-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(10, 10, 12, 0.88);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.connect-overlay[hidden] { display: none; }
+.connect-card {
+  width: min(380px, 100%);
+  background: #121318;
+  border: 1px solid rgba(200, 162, 82, 0.55);
+  padding: 28px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.connect-spinner {
+  width: 34px;
+  height: 34px;
+  border: 2px solid rgba(200, 162, 82, 0.22);
+  border-top-color: var(--brass-bright);
+  border-radius: 50%;
+  animation: srSpin 0.8s linear infinite;
+}
+@keyframes srSpin { to { transform: rotate(360deg); } }
+.connect-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--brass-bright);
+}
+.connect-msg {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-light);
+}
+.connect-bar {
+  width: 100%;
+  height: 3px;
+  background: rgba(245, 242, 235, 0.12);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.connect-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--brass), var(--brass-bright));
+}
