@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>__PAGE_TITLE__</title>
+  <meta name="description" content="__PAGE_DESC__" />
+  <link rel="canonical" href="__CANONICAL_URL__" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="__PAGE_TITLE__" />
+  <meta property="og:description" content="__PAGE_DESC__" />
+  <meta property="og:url" content="__CANONICAL_URL__" />
+  <meta property="og:image" content="https://srkings.in/assets/srking-brand.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="__PAGE_TITLE__" />
+  <meta name="twitter:description" content="__PAGE_DESC__" />
+  <meta name="theme-color" content="#0A0A0C" />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles.css?v=61" />
+
+  <!-- Verified Factual Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "SR KING",
+    "alternateName": ["SRKING5306", "Project Uniplex"],
+    "url": "https://srkings.in",
+    "email": "mailto:support@srkings.in",
+    "image": "https://srkings.in/assets/srking-brand.png",
+    "jobTitle": "Independent Software Builder",
+    "sameAs": [
+      "https://github.com/srking5306",
+      "https://www.instagram.com/srking5306/",
+      "https://www.youtube.com/@SRKING5306",
+      "https://t.me/SRKING5306",
+      "https://t.me/SRK_ERA",
+      "https://dev.to/srking5306",
+      "https://fampaygateway.hashnode.dev/",
+      "https://peerlist.io/srking5306"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Global Persistent Real-Time 3D World Canvas -->
+  <div id="world-stage" class="world-stage" aria-hidden="true">
+    <canvas id="world-canvas"></canvas>
+    <div id="world-fallback" class="world-fallback" hidden></div>
+    <!-- 3D-Projected Interactive Hotspots (Desktop/Tablet Hero) -->
+    <div id="hero-hotspots" class="hero-hotspots" hidden>
+      <button type="button" class="hotspot-pin" data-hotspot="payment" data-nav="/projects/fampay-gateway">
+        <span class="hotspot-dot"></span>
+        <span class="hotspot-label">Payment Infrastructure</span>
+      </button>
+      <button type="button" class="hotspot-pin" data-hotspot="voice" data-nav="/projects/sr-king-agent">
+        <span class="hotspot-dot"></span>
+        <span class="hotspot-label">Voice Systems</span>
+      </button>
+      <button type="button" class="hotspot-pin" data-hotspot="automation" data-nav="/projects/automation-systems">
+        <span class="hotspot-dot"></span>
+        <span class="hotspot-label">Automation &amp; Utilities</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Minimal Architectural Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand-anchor" data-nav="/" aria-label="SR KING Home">
+        <img src="/assets/srking-brand.png" alt="SR KING Emblem" class="brand-mark" width="38" height="38" />
+        <span class="brand-name">SR KING</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="/" data-nav="/">Home</a>
+        <a href="/projects" data-nav="/projects">Projects</a>
+        <a href="/about" data-nav="/about">About</a>
+        <a href="/services" data-nav="/services">Services</a>
+        <a href="/contact" data-nav="/contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://pay.srkings.in/" target="_blank" rel="noopener noreferrer" class="header-flagship-link">
+          pay.srkings.in
+        </a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Portrait / Landscape Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" hidden aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="/" data-nav="/">Home</a>
+      <a href="/projects" data-nav="/projects">Projects</a>
+      <a href="/about" data-nav="/about">About</a>
+      <a href="/services" data-nav="/services">Services</a>
+      <a href="/contact" data-nav="/contact">Contact</a>
+      <div class="mobile-nav-divider"></div>
+      <a href="https://pay.srkings.in/" target="_blank" rel="noopener noreferrer" class="mobile-ext">FamPay Gateway ↗</a>
+      <a href="https://t.me/SRKING5306" target="_blank" rel="noopener noreferrer" class="mobile-ext">Telegram @SRKING5306 ↗</a>
+      <a href="mailto:support@srkings.in" class="mobile-ext">support@srkings.in</a>
+    </nav>
+  </div>
+
+  <!-- Main Dynamic Experience Container -->
+  <main id="main-content" class="main-content" tabindex="-1"></main>
+
+  <!-- Clean Architectural Colophon -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/srking-brand.png" alt="SR KING" class="footer-mark" width="34" height="34" />
+        <div>
+          <div class="footer-title">SR KING</div>
+          <div class="footer-sub">Independent Builder · India · Smart Work Over Hard Work</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/" data-nav="/">Home</a>
+        <a href="/projects" data-nav="/projects">Projects</a>
+        <a href="/about" data-nav="/about">About</a>
+        <a href="/services" data-nav="/services">Services</a>
+        <a href="/contact" data-nav="/contact">Contact</a>
+        <a href="mailto:support@srkings.in">support@srkings.in</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Local Bundled GSAP + ScrollTrigger (Zero CDN failure risk) -->
+  <script src="/vendor/gsap.min.js?v=61"></script>
+  <script src="/vendor/ScrollTrigger.min.js?v=61"></script>
+  <!-- Centralized Verified Project Data -->
+  <script src="/data/projects.js?v=61"></script>
+  <!-- Modular Real-Time 3D & Interactive Application Entry -->
+  <script type="module" src="/js/app.js?v=61"></script>
+</body>
+</html>
