@@ -864,6 +864,25 @@ function hydrateInteractiveStages() {
     // Smooth GPU-composited scroll reveals with zero layout thrash
     if (!reducedMotion) {
       const revealEls = mainEl.querySelectorAll('.chapter-head, .fintech-visual, .ig-creator-card, .fintech-details, .voice-copy, .voice-stage-card, .vault-panel, .network-panel, .project-row, .service-card, .contact-card');
+      // Scroll-linked main headline focus-expand (titles smoothly grow into prominence as you scroll)
+      mainEl.querySelectorAll('.hero-display, .chapter-title, .panel-title').forEach((titleEl) => {
+        window.gsap.fromTo(titleEl,
+          { scale: 0.88, opacity: 0.72, transformOrigin: 'left center' },
+          {
+            scale: 1.05,
+            opacity: 1,
+            ease: 'power2.out',
+            force3D: true,
+            scrollTrigger: {
+              trigger: titleEl,
+              start: 'top 92%',
+              end: 'top 32%',
+              scrub: 0.45,
+            },
+          }
+        );
+      });
+
       revealEls.forEach((el) => {
         window.gsap.fromTo(el,
           { y: 42, opacity: 0, scale: 0.96, rotationX: 8, transformPerspective: 1000 },
@@ -911,6 +930,7 @@ function renderRoute(rawPath, push = false) {
   else html = renderNotFound();
 
   mainEl.innerHTML = html;
+  document.body.classList.add('app-ready');
   window.scrollTo({ top: 0, behavior: 'instant' });
 
   // Update active nav link
