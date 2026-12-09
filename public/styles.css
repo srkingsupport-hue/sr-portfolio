@@ -1,4 +1,4 @@
-/* SR KING Official Portfolio — Architectural Studio Exhibition Design System
+/* SR KING Official Portfolio | Architectural Studio Exhibition Design System
  * Alternating Warm Matte Obsidian (#0A0A0C) & Alabaster Gallery (#F2EFE9)
  * Accented with Brushed Champagne Brass (#C8A252). Mobile-first, zero overflow.
  */
@@ -337,7 +337,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   padding: 0 20px;
 }
 
-/* Hero Chapter (Mobile Portrait First — 3D visible prominently!) */
+/* Hero Chapter (Mobile Portrait First | 3D visible prominently!) */
 .hero-chapter {
   min-height: 100svh;
   display: flex;
@@ -1817,4 +1817,233 @@ body.drawer-open { overflow: hidden; }
   height: 100%;
   width: 0%;
   background: linear-gradient(90deg, var(--brass), var(--brass-bright));
+}
+
+
+/* =====================================================================
+ * PORTFOLIO V12: 30-RULE ANTI-AI-SLOP ARCHITECTURAL EDITORIAL SYSTEM
+ * Warm Matte Obsidian (#0D0D0F) + Warm Alabaster (#F4F0E8) + Brass (#C8A252)
+ * Zero glowing orbs, zero pure #FFFFFF cards, zero rainbow gradients,
+ * zero drop-shadows, zero colored side strips, zero bounce hovers, 0px corners.
+ * ===================================================================== */
+:root {
+  --obsidian: #0D0D0F;
+  --obsidian-card: #141417;
+  --obsidian-border: rgba(244, 240, 232, 0.14);
+  --alabaster: #F4F0E8;
+  --alabaster-card: #ECE6DA;
+  --alabaster-border: rgba(20, 19, 18, 0.16);
+  --ink-light: #F4F0E8;
+  --ink-light-muted: rgba(244, 240, 232, 0.72);
+  --ink-dark: #141312;
+  --ink-dark-muted: rgba(20, 19, 18, 0.72);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+}
+
+/* Rule #19: Razor-sharp architectural 0px corners (no puffy pills or rounded-everything) */
+.hero-copy,
+.hero-writing-stage,
+.fampay-real-card,
+.fampay-real-logo,
+.agent-wheel-stage,
+.wheel-slot,
+.wheel-nav-btn,
+.vault-panel,
+.network-panel,
+.tm-live-preview,
+.tm-prev-otp,
+.tm-copy-btn,
+.tm-live-tag,
+.network-canvas-wrap,
+.stat-callout,
+.ig-creator-card,
+.ig-avatar,
+.ig-badge,
+.journey-mini,
+.android-tab,
+.app-monogram,
+.phone-frame,
+.phone-screen,
+.project-row,
+.info-tile,
+.about-emblem-card,
+.about-emblem,
+.timeline-item,
+.service-card,
+.service-cta,
+.contact-card,
+.contact-brand-icon,
+.outro-band,
+.footer-mark-lg,
+.connect-card,
+.btn-brass,
+.btn-outline,
+.btn-dark,
+.chip-link,
+.brand-btn,
+.header-flagship-link,
+.menu-toggle,
+.brand-mark,
+.product-icon,
+.privacy-section {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+/* Rule #1, #3, #5, #22: Flat solid editorial surfaces (no glowing orbs, no gradients, no shadows) */
+.hero-chapter {
+  background: var(--obsidian);
+  border-bottom: 1px solid var(--obsidian-border);
+}
+.hero-copy {
+  background: var(--obsidian-card);
+  backdrop-filter: none;
+  border: 1px solid var(--obsidian-border);
+}
+.chapter-dark {
+  background: var(--obsidian);
+  border-top: 1px solid var(--obsidian-border);
+}
+.chapter-alabaster {
+  background: var(--alabaster);
+  color: var(--ink-dark);
+  border-top: 1px solid var(--alabaster-border);
+}
+.site-header.is-scrolled {
+  background: rgba(13, 13, 15, 0.96);
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--obsidian-border);
+}
+.mobile-drawer {
+  background: var(--obsidian);
+  backdrop-filter: none;
+}
+
+/* Rule #11 & #3: No colored side-strips & no pure #FFFFFF card backgrounds */
+.wheel-slot {
+  border: 1px solid var(--alabaster-border) !important;
+  border-left: 1px solid var(--alabaster-border) !important;
+  background: rgba(20, 19, 18, 0.03);
+}
+.wheel-slot.is-current {
+  border: 1.5px solid var(--brass) !important;
+  border-left: 1.5px solid var(--brass) !important;
+  background: var(--alabaster) !important;
+  box-shadow: none !important;
+}
+.dark-wheel .wheel-slot {
+  border: 1px solid var(--obsidian-border) !important;
+  border-left: 1px solid var(--obsidian-border) !important;
+}
+.dark-wheel .wheel-slot.is-current {
+  border: 1.5px solid var(--brass) !important;
+  border-left: 1.5px solid var(--brass) !important;
+  background: #1A1A1E !important;
+  box-shadow: none !important;
+}
+.contact-brand-icon {
+  background: var(--alabaster);
+  border: 1px solid var(--alabaster-border);
+}
+.scroll-pulse {
+  background: var(--brass-bright);
+}
+.connect-bar-fill {
+  background: var(--brass-bright);
+}
+
+/* Rule #1, #4, #26: Clean solid brand colors & calm editorial hover (zero rainbow gradients or bounce) */
+.btn-brass:hover,
+.btn-outline:hover,
+.btn-dark:hover,
+.brand-btn:hover,
+.contact-card:hover,
+.service-card:hover {
+  transform: none !important;
+}
+.brand-btn {
+  background-image: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+  color: #F4F0E8;
+  border: 1px solid transparent;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.brand-btn:hover {
+  opacity: 0.9;
+  border-color: var(--ink-light);
+}
+.brand-btn-ig {
+  background-color: #C13584;
+}
+.brand-btn-yt {
+  background-color: #CC181E;
+}
+.brand-btn-tg {
+  background-color: #229ED9;
+}
+
+/* Outro Band: Flat matte obsidian with crisp hairline brass frame */
+.outro-band {
+  background: var(--obsidian-card);
+  border: 1px solid rgba(200, 162, 82, 0.38);
+}
+
+/* Clean Subtle Privacy Link in Footer Colophon */
+.footer-legal-row {
+  margin-top: 8px;
+}
+.footer-privacy-link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+  border-bottom: 1px solid rgba(200, 162, 82, 0.45);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.footer-privacy-link:hover {
+  color: var(--brass-bright);
+  border-color: var(--brass-bright);
+}
+
+/* Rule #29: Real Working /privacy Editorial Layout */
+.privacy-ledger {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 860px;
+}
+.privacy-section {
+  background: var(--alabaster-card);
+  border: 1px solid var(--alabaster-border);
+  padding: 26px 24px;
+}
+.privacy-section h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  line-height: 1.15;
+  margin: 8px 0 12px;
+  color: var(--ink-dark);
+}
+.privacy-section p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--ink-dark-muted);
+}
+.privacy-section strong {
+  color: var(--ink-dark);
+}
+.chip-dark {
+  border-color: var(--alabaster-border);
+  color: var(--ink-dark);
+}
+.chip-dark:hover {
+  border-color: var(--ink-dark);
+  color: var(--ink-dark);
 }

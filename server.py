@@ -2,7 +2,7 @@
 """
 SR KING Official Portfolio Server (https://srkings.in)
 - Zero external dependencies (Python 3.11 stdlib only)
-- Auto-redirects 0.0.0.0 -> 127.0.0.1 so Chrome Secure Context / ES Modules / WebGL always work locally
+- Auto-redirects 0.0.0.0 -> 127.0.0.1 so Chrome Secure Context / ES Modules always work locally
 - Server-side per-route SEO meta tags (title, description, canonical, Open Graph)
 - Strict static path traversal protection + security headers + CSP + HEAD support
 - Read-only filesystem safe (Hostless.cloud compatible)
@@ -27,44 +27,48 @@ mimetypes.add_type("image/webp", ".webp")
 
 ROUTE_META = {
     "/": {
-        "title": "SR KING — Independent Developer, Payment Infrastructure & Automation",
+        "title": "SR KING | Independent Developer, Payment Infrastructure & Automation",
         "description": "Explore SR KING's independent projects across UPI payment infrastructure, Android voice systems, Telegram automation, and private digital utilities.",
     },
     "/projects": {
-        "title": "Projects — SR KING Portfolio",
+        "title": "Projects | SR KING Portfolio",
         "description": "Flagship payment infrastructure, Android voice assistant, private web tools, Telegram & Discord automation systems, and Android applications by SR KING.",
     },
     "/projects/fampay-gateway": {
-        "title": "SR KING FamPay Gateway — Payment Infrastructure | SR KING",
+        "title": "SR KING FamPay Gateway | Payment Infrastructure",
         "description": "Independent direct peer-to-peer FamPay UPI payment gateway with automated order verification, 31-day locked payment links, HMAC-SHA256 webhooks, and official SDKs.",
     },
     "/projects/sr-king-agent": {
-        "title": "SR KING Agent — Android Voice Assistant | SR KING",
+        "title": "SR KING Agent | Android Voice Assistant",
         "description": "Personal Android voice-controlled assistant activated by a 3-second power-button hold for supported phone operations.",
     },
     "/projects/private-temp-mail": {
-        "title": "SR KING Private Temp Mail — Invite-Only Web Utility | SR KING",
+        "title": "SR KING Private Temp Mail | Invite-Only Web Utility",
         "description": "Private, invite-only @srkings.in disposable email and automatic OTP management utility for controlled personal use.",
     },
     "/projects/automation-systems": {
-        "title": "Automation & Bot Systems — SR KING",
+        "title": "Automation & Bot Systems | SR KING",
         "description": "Independent Telegram and Discord automation systems, payment checkout workflows, and public open-source bot examples.",
     },
     "/projects/android-apps": {
-        "title": "Android Applications — SR KING",
+        "title": "Android Applications | SR KING",
         "description": "Collection of custom Android utility applications built by SR KING including SR Booster, SR Cleaner, SR King Plays, SR Caller, SR Gallery, and Parental Control App.",
     },
     "/about": {
-        "title": "About — SR KING (2022–2026 Development Journey)",
+        "title": "About | SR KING (2022-2026 Development Journey)",
         "description": "Independent developer journey from 2022 to 2026, Smart Work Over Hard Work philosophy, AI-assisted development, and practical software building.",
     },
     "/services": {
-        "title": "Services & Collaboration — SR KING",
+        "title": "Services & Collaboration | SR KING",
         "description": "Practical collaboration areas: interactive web experiences, Telegram automation, UPI payment workflows, and Android utilities.",
     },
     "/contact": {
-        "title": "Contact — SR KING",
+        "title": "Contact | SR KING",
         "description": "Connect with SR KING via support@srkings.in, Telegram, or verified public developer and social profiles.",
+    },
+    "/privacy": {
+        "title": "Privacy Policy | SR KING",
+        "description": "Privacy Policy for srkings.in covering zero ad tracking, static browsing, outbound platform links, and direct support communication.",
     },
 }
 
@@ -105,7 +109,7 @@ INDEX_TEMPLATE = ""
 def render_route_html(route_path: str, is_not_found: bool = False) -> bytes:
     if is_not_found:
         meta = {
-            "title": "Page Not Found — SR KING",
+            "title": "Page Not Found | SR KING",
             "description": "The requested page could not be found on srkings.in.",
         }
         canonical = BASE_URL
@@ -145,7 +149,6 @@ class PortfolioHandler(BaseHTTPRequestHandler):
             self.wfile.write(body)
 
     def _handle_request(self, head_only: bool = False):
-        # Redirect 0.0.0.0 -> 127.0.0.1 so Android Chrome never blocks ES modules/CSS under PNA
         req_host = (self.headers.get("Host") or "").strip()
         if req_host.startswith("0.0.0.0"):
             port_part = req_host.split(":", 1)[1] if ":" in req_host else str(PORT)
@@ -161,7 +164,7 @@ class PortfolioHandler(BaseHTTPRequestHandler):
         path = raw_path.rstrip("/") or "/"
 
         if path == "/health":
-            body = json.dumps({"ok": True, "service": "srking-portfolio", "domain": "srkings.in", "version": "2.1-cinematic-3d"}).encode("utf-8")
+            body = json.dumps({"ok": True, "service": "srking-portfolio", "domain": "srkings.in", "version": "12.0-editorial"}).encode("utf-8")
             self._send(200, "application/json; charset=utf-8", body, head_only=head_only)
             return
 
@@ -181,7 +184,6 @@ class PortfolioHandler(BaseHTTPRequestHandler):
             self._send(200, "text/plain; charset=utf-8", ROBOTS_TXT, head_only=head_only)
             return
 
-        # Serve static files from /public with strict realpath traversal protection
         if path != "/" and "." in os.path.basename(path):
             rel = path.lstrip("/")
             candidate = os.path.realpath(os.path.join(PUBLIC_DIR, rel))

@@ -17,14 +17,14 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="__PAGE_TITLE__" />
   <meta name="twitter:description" content="__PAGE_DESC__" />
-  <meta name="theme-color" content="#0A0A0C" />
+  <meta name="theme-color" content="#0D0D0F" />
 
   <!-- Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/styles.css?v=70" />
+  <link rel="stylesheet" href="/styles.css?v=75" />
 
   <!-- Verified Factual Structured Data -->
   <script type="application/ld+json">
@@ -51,13 +51,6 @@
   </script>
 </head>
 <body>
-  <!-- Subtle Persistent 3D World Backdrop -->
-  <div id="world-stage" class="world-stage" aria-hidden="true">
-    <canvas id="world-canvas"></canvas>
-    <div id="world-fallback" class="world-fallback" hidden></div>
-    <div id="hero-hotspots" class="hero-hotspots" hidden></div>
-  </div>
-
   <!-- Minimal Architectural Navigation -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
@@ -93,6 +86,7 @@
       <a href="/about" data-nav="/about">About</a>
       <a href="/services" data-nav="/services">Services</a>
       <a href="/contact" data-nav="/contact">Contact</a>
+      <a href="/privacy" data-nav="/privacy">Privacy Policy</a>
       <div class="mobile-nav-divider"></div>
       <a href="https://pay.srkings.in/" target="_blank" rel="noopener noreferrer" class="mobile-ext">FamPay Gateway ↗</a>
       <a href="https://t.me/SRKING5306" data-connect="Telegram" target="_blank" rel="noopener noreferrer" class="mobile-ext">Telegram Direct ↗</a>
@@ -103,7 +97,7 @@
   <!-- Main Dynamic Experience Container -->
   <main id="main-content" class="main-content" tabindex="-1"></main>
 
-  <!-- Cinematic Brand Outro & Clean Architectural Footer -->
+  <!-- Editorial Brand Outro & Architectural Footer -->
   <footer class="site-footer">
     <div class="outro-band">
       <div class="outro-kicker">LEARN · BUILD · SHIP</div>
@@ -130,7 +124,10 @@
         <img src="/assets/srking-brand.png" alt="SR KING" class="footer-mark-lg" width="54" height="54" />
         <div>
           <div class="footer-title-lg">SR KING</div>
-          <div class="footer-sub-lg">Independent Builder · India <span class="footer-sep">—</span> <strong>Smart Work Over Hard Work</strong></div>
+          <div class="footer-sub-lg">Independent Builder · India · <strong>Smart Work Over Hard Work</strong></div>
+          <div class="footer-legal-row">
+            <a href="/privacy" data-nav="/privacy" class="footer-privacy-link">Privacy Policy</a>
+          </div>
         </div>
       </div>
     </div>
@@ -141,17 +138,17 @@
     <div class="connect-card">
       <div class="connect-spinner"></div>
       <div class="connect-kicker">SR KING SUPPORT HANDOFF</div>
-      <div id="connect-msg" class="connect-msg">Connecting you to SR King Support…</div>
+      <div id="connect-msg" class="connect-msg">Connecting you to SR King Support...</div>
       <div class="connect-bar"><span class="connect-bar-fill"></span></div>
     </div>
   </div>
 
-  <!-- Local Bundled GSAP + ScrollTrigger (Zero CDN failure risk) -->
-  <script src="/vendor/gsap.min.js?v=70"></script>
-  <script src="/vendor/ScrollTrigger.min.js?v=70"></script>
+  <!-- Local Bundled GSAP + ScrollTrigger -->
+  <script src="/vendor/gsap.min.js?v=75"></script>
+  <script src="/vendor/ScrollTrigger.min.js?v=75"></script>
   <!-- Centralized Verified Project Data -->
-  <script src="/data/projects.js?v=70"></script>
-  <!-- Modular Real-Time 3D & Interactive Application Entry -->
-  <script type="module" src="/js/app.js?v=70"></script>
+  <script src="/data/projects.js?v=75"></script>
+  <!-- Modular Interactive Application Entry -->
+  <script type="module" src="/js/app.js?v=75"></script>
 </body>
 </html>

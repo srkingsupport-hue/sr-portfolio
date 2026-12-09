@@ -1,4 +1,3 @@
-import { initWorld3D } from './scene/init.js';
 import { mountNetworkStage } from './scene/networkStage.js';
 
 const DATA = window.SRK_CONTENT;
@@ -6,18 +5,11 @@ const mainEl = document.getElementById('main-content');
 const headerEl = document.getElementById('site-header');
 const drawerEl = document.getElementById('mobile-drawer');
 const menuBtn = document.getElementById('menu-toggle');
-const hotspotsEl = document.getElementById('hero-hotspots');
 const connectOverlay = document.getElementById('connect-overlay');
 const connectMsg = document.getElementById('connect-msg');
 
 let activeDisposables = [];
 
-// Initialize Global Persistent Real-Time 3D World
-const world = initWorld3D({
-  canvas: document.getElementById('world-canvas'),
-  fallbackEl: document.getElementById('world-fallback'),
-  hotspotsEl,
-});
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (reducedMotion) {
@@ -139,7 +131,7 @@ function renderHome() {
       </div>
     </section>
 
-    <!-- CHAPTER 2: FLAGSHIP 01 — FAMPAY GATEWAY (RAZOR-SHARP PRODUCT LEDGER) -->
+    <!-- CHAPTER 2: FLAGSHIP 01: FAMPAY GATEWAY (RAZOR-SHARP PRODUCT LEDGER) -->
     <section class="chapter chapter-dark" data-chapter="fintech">
       <div class="container">
         <div class="chapter-head">
@@ -204,7 +196,7 @@ function renderHome() {
       </div>
     </section>
 
-    <!-- CHAPTER 3: FLAGSHIP 02 — SR KING AGENT (ALABASTER + VERTICAL 3-SLOT ROLLING WHEEL) -->
+    <!-- CHAPTER 3: FLAGSHIP 02: SR KING AGENT (ALABASTER + VERTICAL 3-SLOT ROLLING WHEEL) -->
     <section class="chapter chapter-alabaster" data-chapter="voice">
       <div class="container">
         <div class="chapter-head">
@@ -325,7 +317,7 @@ function renderHome() {
           <span class="chapter-num">2022–2026 · Philosophy</span>
           <h2 class="chapter-title">${DATA.brand.philosophy}</h2>
           <p class="body-lg">
-            Every system built under SR KING starts from a real operational bottleneck—whether direct UPI order verification,
+            Every system built under SR KING starts from a real operational bottleneck, whether direct UPI order verification,
             hands-free Android control, or automated Telegram workflows.
           </p>
           <div class="hero-actions">
@@ -452,7 +444,7 @@ function renderProjectsPage() {
           </div>
           <div class="project-row-body">
             <h2>Android Utility Applications</h2>
-            <p class="body-md">SR Booster, SR Cleaner, SR King Plays, SR Caller, SR Gallery, and Parental Control App—built for focused mobile utility workflows.</p>
+            <p class="body-md">SR Booster, SR Cleaner, SR King Plays, SR Caller, SR Gallery, and Parental Control App, built for focused mobile utility workflows.</p>
             <div class="link-cluster">
               <a href="/projects/android-apps" data-nav="/projects/android-apps" class="btn-brass">Explore Android Suite →</a>
             </div>
@@ -554,7 +546,7 @@ function renderProjectDetail(slug) {
           </div>
           <div class="info-tile pop-block">
             <h3>Architecture Highlights</h3>
-            <ul class="clean-list">${p.architectureSteps.map((s) => `<li><strong>${s.code} · ${s.title}</strong> — ${s.desc}</li>`).join('')}</ul>
+            <ul class="clean-list">${p.architectureSteps.map((s) => `<li><strong>${s.code} · ${s.title}</strong>: ${s.desc}</li>`).join('')}</ul>
           </div>
         </div>
 
@@ -575,7 +567,7 @@ function renderAboutPage() {
         <span class="eyebrow">The Journey · ${DATA.brand.journeyRange}</span>
         <h1 class="page-title">${DATA.brand.philosophy}</h1>
         <p class="hero-lead">
-          Independent software builder from India—turning daily operational bottlenecks into fast, clean, self-hosted systems across payments, Android, and automation.
+          Independent software builder from India, turning daily operational bottlenecks into fast, clean, self-hosted systems across payments, Android, and automation.
         </p>
       </div>
     </section>
@@ -588,7 +580,7 @@ function renderAboutPage() {
             <h2 class="about-brand-heading">SR KING</h2>
             <div class="mono-tag">INDIA · INDEPENDENT BUILDER</div>
             <p class="body-md">
-              Built on pragmatic engineering, rapid iteration, and real-world problem solving—focused on shipping software that works reliably on everyday devices without bloat.
+              Built on pragmatic engineering, rapid iteration, and real-world problem solving, focused on shipping software that works reliably on everyday devices without bloat.
             </p>
             <div class="about-metrics">
               <div class="about-metric"><strong>500+</strong><span>Bots Built</span></div>
@@ -687,6 +679,72 @@ function renderContactPage() {
               <span class="contact-arrow">↗</span>
             </a>
           `).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderPrivacyPage() {
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(DATA.brand.email)}`;
+  return `
+    <section class="page-hero" data-chapter="hero">
+      <div class="container">
+        <a href="/" data-nav="/" class="back-link">← Back to Home</a>
+        <span class="eyebrow">Legal &amp; Transparency · Effective 2026</span>
+        <h1 class="page-title">Privacy Policy</h1>
+        <p class="hero-lead">
+          Plain-language privacy commitments for visitors browsing <strong>srkings.in</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="chapter chapter-alabaster" data-chapter="editorial">
+      <div class="container">
+        <div class="privacy-ledger">
+          <article class="privacy-section pop-block">
+            <span class="mono-tag">01 / ZERO TRACKING</span>
+            <h2>No Ad Trackers or Behavioral Profiles</h2>
+            <p>
+              srkings.in is an informational portfolio website. It does not run third-party advertising pixels,
+              cross-site behavioral trackers, or data-broker scripts. No account registration is required to read
+              project pages or documentation links on this domain.
+            </p>
+          </article>
+
+          <article class="privacy-section pop-block">
+            <span class="mono-tag">02 / SERVER LOGS &amp; SECURITY</span>
+            <h2>Standard Hosting Infrastructure</h2>
+            <p>
+              Like standard web servers, basic request metadata (such as requested path, HTTP status code, and
+              standard security headers) may be processed temporarily by hosting and edge routing infrastructure
+              strictly to keep the website online and prevent abuse.
+            </p>
+          </article>
+
+          <article class="privacy-section pop-block">
+            <span class="mono-tag">03 / SEPARATE PRODUCTS &amp; EXTERNAL LINKS</span>
+            <h2>Outbound Services &amp; Subdomains</h2>
+            <p>
+              Clicking links to separate projects (such as <strong>pay.srkings.in</strong> or <strong>mail.srkings.in</strong>)
+              or external platforms (GitHub, Instagram, YouTube, Telegram, DEV Community, Hashnode, Peerlist) takes you
+              to services governed by their own respective privacy policies and authentication rules.
+            </p>
+          </article>
+
+          <article class="privacy-section pop-block">
+            <span class="mono-tag">04 / DIRECT COMMUNICATION</span>
+            <h2>Support &amp; Contact Requests</h2>
+            <p>
+              If you voluntarily contact SR KING via email (<strong>${DATA.brand.email}</strong>) or Telegram,
+              your message and contact details are used solely to reply to your inquiry and are never sold or shared
+              with third-party marketers.
+            </p>
+            <div class="link-cluster" style="margin-top:16px;">
+              <a href="${gmailComposeUrl}" data-connect="SR King Support (Gmail)" target="_blank" rel="noopener noreferrer" class="btn-dark">Contact support@srkings.in ↗</a>
+              <a href="/contact" data-nav="/contact" class="chip-link chip-dark">All Contact Channels →</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -863,7 +921,7 @@ function hydrateInteractiveStages() {
     const onClick = () => {
       const val = btn.getAttribute('data-demo-copy') || '';
       if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
-      btn.textContent = 'COPIED ✓';
+      btn.textContent = 'COPIED';
       setTimeout(() => { btn.textContent = 'COPY'; }, 1400);
     };
     btn.addEventListener('click', onClick);
@@ -911,23 +969,7 @@ function hydrateInteractiveStages() {
     window.gsap.registerPlugin(window.ScrollTrigger);
     window.ScrollTrigger.config({ ignoreMobileResize: true });
 
-    window.ScrollTrigger.create({
-      trigger: mainEl,
-      start: 'top top',
-      end: 'bottom bottom',
-      onUpdate: (self) => world.setScrollProgress(self.progress),
-    });
 
-    mainEl.querySelectorAll('[data-chapter]').forEach((sec) => {
-      const ch = sec.getAttribute('data-chapter');
-      window.ScrollTrigger.create({
-        trigger: sec,
-        start: 'top 55%',
-        end: 'bottom 45%',
-        onEnter: () => world.setChapter(ch),
-        onEnterBack: () => world.setChapter(ch),
-      });
-    });
 
     if (!reducedMotion) {
       // Unmistakable Title Highlight & Focus-Expand on scroll
@@ -996,6 +1038,7 @@ function renderRoute(rawPath, push = false) {
   else if (path === '/about') html = renderAboutPage();
   else if (path === '/services') html = renderServicesPage();
   else if (path === '/contact') html = renderContactPage();
+  else if (path === '/privacy') html = renderPrivacyPage();
   else html = renderNotFound();
 
   mainEl.innerHTML = html;
@@ -1008,9 +1051,7 @@ function renderRoute(rawPath, push = false) {
     a.classList.toggle('is-active', isActive);
   });
 
-  world.setHotspotsVisible(false);
-  world.setChapter('hero');
-  world.setScrollProgress(0);
+
 
   hydrateInteractiveStages();
 }
@@ -1042,7 +1083,6 @@ window.addEventListener('scroll', () => {
 
 window.addEventListener('beforeunload', () => {
   cleanupView();
-  world.dispose();
 });
 
 renderRoute(window.location.pathname, false);

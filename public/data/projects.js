@@ -61,7 +61,7 @@ window.SRK_CONTENT = {
         "Official published Python and Node.js SDK packages",
       ],
       limitations: [
-        "Independent integration tool — not affiliated with or endorsed by FamPay.",
+        "Independent integration tool: not affiliated with or endorsed by FamPay.",
         "Automatic matching pauses when identical overlapping amounts arrive simultaneously, falling back to unique 12-digit UTR verification.",
       ],
       architectureTitle: "Payment Verification Workflow (Conceptual)",
@@ -101,7 +101,7 @@ window.SRK_CONTENT = {
         "Ongoing personal upgrades expanding reliability and command coverage",
       ],
       limitations: [
-        "Private personal project — no public download or public source repository.",
+        "Private personal project: no public download or public source repository.",
         "Does not bypass Android permission checks or OS-level restrictions; exact command availability varies by permission grant.",
       ],
       architectureTitle: "Voice Command Execution Flow (Conceptual)",
@@ -143,7 +143,7 @@ window.SRK_CONTENT = {
         "Editable per-user daily alias quotas for invited users",
       ],
       limitations: [
-        "Invite-only personal utility — no public self-service registration.",
+        "Invite-only personal utility: no public self-service registration.",
         "Under ongoing upgrades; internal inbox data is strictly private.",
       ],
       architectureTitle: "Private Mail Routing Flow (Conceptual)",
@@ -167,7 +167,7 @@ window.SRK_CONTENT = {
     headlineStat: "500+ Telegram bots built and iterated over time",
     statFootnote: "Approximate cumulative figure (500–600), self-reported across experimental and production builds since 2022. Not an audited count of currently active bots.",
     description:
-      "Extensive hands-on experience designing, testing, and iterating on Telegram and Discord automation systems—covering automated UPI payment flows, digital delivery, user workflows, and backend integrations.",
+      "Extensive hands-on experience designing, testing, and iterating on Telegram and Discord automation systems, covering automated UPI payment flows, digital delivery, user workflows, and backend integrations.",
     links: [
       { label: "Telegram UPI Shop Bot (GitHub)", url: "https://github.com/srking5306/telegram-upi-shop-bot-india", primary: true },
       { label: "Discord UPI Shop Bot (GitHub)", url: "https://github.com/srking5306/discord-upi-shop-bot-india" },
@@ -253,17 +253,17 @@ window.SRK_CONTENT = {
 
   journey: [
     {
-      period: "2022 — Early Exploration",
+      period: "2022: Early Exploration",
       title: "Independent Building Begins",
       desc: "Started experimenting with automation scripts, early Telegram bots, and practical tools built to remove repetitive manual tasks.",
     },
     {
-      period: "2023–2024 — Automation & Android",
+      period: "2023–2024: Automation & Android",
       title: "High-Volume Bot Iteration & Mobile Utilities",
       desc: "Iterated rapidly across hundreds of experimental and functional Telegram bots alongside custom Android utility apps (dialer, gallery, network, and maintenance tools).",
     },
     {
-      period: "2025–2026 — Infrastructure & Smart Systems",
+      period: "2025–2026: Infrastructure & Smart Systems",
       title: "Live Payment Infrastructure, Voice Agent & Private Tools",
       desc: "Launched SR KING FamPay Gateway (8–12 month build with public SDKs), engineered SR KING Agent (~2 month voice-control build), and built Private Temp Mail using AI-assisted workflows and Vibe Coding.",
     },
